@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "knowledge_mode": "dual",
+  "shared_skills": "${HOME}/.agents/skills",
+  "registry": "${HOME}/.config/agent-workspace/knowledge.md",
+  "clients": {
+    "codex": {
+      "enabled": true,
+      "skills_dir": "${CODEX_HOME}/skills",
+      "pointer_files": ["${CODEX_HOME}/AGENTS.md"],
+      "protected": [".system"],
+      "evidence": "Documented global instructions; CODEX_HOME respected",
+      "runtime_verified": false
+    },
+    "trae": {
+      "enabled": true,
+      "skills_dir": "${HOME}/.trae-cn/skills",
+      "pointer_files": ["${HOME}/.trae-cn/user_rules/agent-workspace.md"],
+      "evidence": "https://docs.trae.cn/ide_rules",
+      "runtime_verified": false
+    },
+    "doubao": {
+      "enabled": false,
+      "skills_dir": "${HOME}/Library/Application Support/Doubao/Default/.doubao/agent_mode/workspace/.user_skills",
+      "builtin_skills_dir": "${HOME}/Library/Application Support/Doubao/Default/.doubao/agent_mode/workspace/.skills",
+      "skill_mode": "copy",
+      "require_existing_skills_dir": true,
+      "pointer_scope": "project",
+      "pointer_files": [],
+      "projects": [],
+      "evidence": "Run bootstrap.sh --agent doubao --project DIR after opening Doubao Work to locate its actual workspace.",
+      "runtime_verified": false
+    },
+    "workbuddy": {
+      "enabled": true,
+      "skills_dir": "${HOME}/.workbuddy-ai/skills",
+      "pointer_files": ["${HOME}/.workbuddy-ai/rules/agent-workspace.md"],
+      "evidence": "Desktop product config uses .workbuddy-ai; engine user rules directory",
+      "runtime_verified": false
+    }
+  },
+  "knowledge": [
+    {"scope": "personal", "path": "${HOME}/knowledge/personal", "label": "个人知识库"},
+    {"scope": "work", "path": "${HOME}/knowledge/work", "label": "工作知识库"}
+  ],
+  "writing_policy": {
+    "read_all_for_every_task": true,
+    "allow_generalized_knowledge_in_both": true,
+    "restricted_sources": [],
+    "note": "个人库只保存通用原理和去除公司特征的经验；真实来源、代码、标识、数据保留在工作库。"
+  },
+  "inventory_roots": [
+    {"id": "shared", "path": "${HOME}/.agents/skills", "restore": true}
+  ],
+  "cli_inventory_dirs": ["${HOME}/.local/bin"],
+  "cli_external_runtime": {},
+  "required_clis": ["git", "python3", "node", "npm", "skills"],
+  "hook_delegates": {},
+  "legacy_pointer_files": []
+}

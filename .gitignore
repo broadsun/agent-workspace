@@ -1,0 +1,30 @@
+# ===== 本机私有目录：一切含内部标识的配置/清单/关键词全部放这里，绝不入库 =====
+/local/
+
+# ===== 凭据与密钥（双保险，即使误放位置也不入库） =====
+**/auth.json
+**/credentials.json
+**/*.key
+**/*.pem
+**/*.p12
+**/.env
+**/.env.*
+**/token*
+
+# ===== 生成物与临时文件 =====
+**/*.bak
+**/*.log
+**/.DS_Store
+**/tmp/
+**/output/
+
+# ===== 各 agent 原生配置目录（防止在仓库内嵌套时误收） =====
+**/.codex/
+**/.codebuddy/
+**/.trae-cn/
+**/.agents/
+**/.agentbuddy/
+**/.workbuddy*
+**/.claude/
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,9 @@
+# 泄露扫描关键词模板。复制为 local/leak-patterns.txt 后填写真实规则。
+# 每行一条 Python 正则（忽略大小写）；# 开头为注释。真实规则只放在 local/。
+# 缺失、空规则或正则错误都会阻止提交，不会自动放行。
+#
+# 示例（请替换为你自己的规则）：
+# your-company-name
+# your-internal-domain\.(net|org|com)
+# your-private-registry
+# 内部系统中文名
